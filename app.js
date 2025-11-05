@@ -6,15 +6,20 @@ const path = require('path')
 
 const app = express()
 
-const server = http.createServer(app)
-const io = socket(server)
-
-const chess = new Chess()
-let player = {}
-let currPlayer = 'W'
-
 app.set("view engine", 'ejs')
-app.set(express.static(path.join(__dirname,'public')))
+app.use(express.static(path.join(__dirname,'public')))
+
+const server = require('http').createServer()
+const io = require('socket.io')(server)
+
+// const chess = new Chess()
+// let player = {}
+// let currPlayer = 'W'
+
+io.on("connection",(uniquesocket)=>
+{
+  console.log("Connected")
+})
 
 app.get('/',(req,res)=>
 {
